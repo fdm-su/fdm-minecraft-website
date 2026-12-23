@@ -5,6 +5,7 @@
 - `index.html` — точка входа (одностраничное приложение)
 - `assets/` — JS- и CSS-сборка сайта, изображения
 - `robots.txt` — служебный файл
+- `favicon.ico`, `favicon.png` — иконка сайта
 - `404.html` — фолбэк для GitHub Pages
 
 Публикация: GitHub Pages из ветки `main`, каталог `/`.
