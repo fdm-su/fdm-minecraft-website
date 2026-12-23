@@ -1,10 +1,11 @@
 ﻿# FDM.SU — Minecraft сервер Freedom
 
-Статическая копия сайта https://fdm-minecraft-website.poehali.ws/
+Статическая копия сайта Minecraft-сервера FDM.SU (Freedom), перенесённая на GitHub Pages.
 
-- index.html — точка входа (одностраничное приложение)
-- ssets/ — JS- и CSS-сборка сайта
-- avicon.svg, obots.txt — служебные файлы
-- 404.html — фолбэк для GitHub Pages
+- `index.html` — точка входа (одностраничное приложение)
+- `assets/` — JS- и CSS-сборка сайта, изображения
+- `favicon.svg`, `robots.txt` — служебные файлы
+- `404.html` — фолбэк для GitHub Pages
 
-Публикация: GitHub Pages из ветки main, каталог /.
+Публикация: GitHub Pages из ветки `main`, каталог `/`.
+Сайт: https://ryletik100.github.io/fdm-minecraft-website/
