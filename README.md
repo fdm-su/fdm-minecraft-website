@@ -1,9 +1,9 @@
-﻿# FDM.SU — сайт Minecraft-сервера Freedom
+# FDM.SU — сайт Minecraft-сервера Freedom
 
 Статический сайт Minecraft-сервера **FDM.SU (Freedom)**, перенесённый на GitHub Pages.
 
-- **Сайт:** https://ryletik100.github.io/fdm-minecraft-website/
-- **Репозиторий:** https://github.com/Ryletik100/fdm-minecraft-website
+- **Сайт:** https://fdm-su.github.io/fdm-minecraft-website/
+- **Репозиторий:** https://github.com/fdm-su/fdm-minecraft-website
 
 ## О проекте
 
@@ -70,7 +70,7 @@ python -m http.server 8000
 
 GitHub Pages публикует сайт из ветки `main`, каталог `/`.
 
-Адрес: **https://ryletik100.github.io/fdm-minecraft-website/**
+Адрес: **https://fdm-su.github.io/fdm-minecraft-website/**
 
 ### Как вносить правки
 
