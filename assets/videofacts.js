@@ -121,6 +121,19 @@
       thumbnail: 'https://i.ytimg.com/vi/G09Ws2LbUyg/hqdefault.jpg',
       direct: false,
       createdAt: Date.parse('2026-12-30T01:20:00+03:00')
+    },
+    {
+      id: 'builtin-Wn-TNYJVRuA',
+      builtin: true,
+      kind: 'video',
+      url: 'https://www.youtube.com/watch?v=Wn-TNYJVRuA',
+      title: 'Первое видео, Знакомство',
+      author: 'Kiman',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/Wn-TNYJVRuA',
+      thumbnail: 'https://i.ytimg.com/vi/Wn-TNYJVRuA/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T01:30:00+03:00')
     }
   ];
 
