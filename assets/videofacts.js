@@ -134,6 +134,19 @@
       thumbnail: 'https://i.ytimg.com/vi/Wn-TNYJVRuA/hqdefault.jpg',
       direct: false,
       createdAt: Date.parse('2026-12-30T01:30:00+03:00')
+    },
+    {
+      id: 'builtin-_MSWI1r8tFk',
+      builtin: true,
+      kind: 'video',
+      url: 'https://www.youtube.com/watch?v=_MSWI1r8tFk',
+      title: 'Что такое ТЦ, и его особенности',
+      author: 'Kiman',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/_MSWI1r8tFk',
+      thumbnail: 'https://i.ytimg.com/vi/_MSWI1r8tFk/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T01:40:00+03:00')
     }
   ];
 
