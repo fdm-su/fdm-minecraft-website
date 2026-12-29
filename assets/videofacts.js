@@ -15,8 +15,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/cwU6g-nCRTI',
       thumbnail: 'https://i.ytimg.com/vi/cwU6g-nCRTI/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T00:00:00+03:00')
+      direct: false
     },
     {
       id: 'builtin-rBpnjAd5Ec4',
@@ -28,8 +27,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/rBpnjAd5Ec4',
       thumbnail: 'https://i.ytimg.com/vi/rBpnjAd5Ec4/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T00:10:00+03:00')
+      direct: false
     },
     {
       id: 'builtin-Fvt4Sd3zOTw',
@@ -41,8 +39,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/Fvt4Sd3zOTw',
       thumbnail: 'https://i.ytimg.com/vi/Fvt4Sd3zOTw/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T00:20:00+03:00')
+      direct: false
     },
     {
       id: 'builtin-xXyfIABMchA',
@@ -54,8 +51,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/xXyfIABMchA',
       thumbnail: 'https://i.ytimg.com/vi/xXyfIABMchA/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T00:30:00+03:00')
+      direct: false
     },
     {
       id: 'builtin-Rlqtg2vd4hg',
@@ -67,8 +63,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/Rlqtg2vd4hg',
       thumbnail: 'https://i.ytimg.com/vi/Rlqtg2vd4hg/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T00:40:00+03:00')
+      direct: false
     },
     {
       id: 'builtin-CDHs_youfuM',
@@ -80,8 +75,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/CDHs_youfuM',
       thumbnail: 'https://i.ytimg.com/vi/CDHs_youfuM/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T00:50:00+03:00')
+      direct: false
     },
     {
       id: 'builtin-ggAFDu9qlRI',
@@ -93,8 +87,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/ggAFDu9qlRI',
       thumbnail: 'https://i.ytimg.com/vi/ggAFDu9qlRI/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T01:00:00+03:00')
+      direct: false
     },
     {
       id: 'builtin-fJ-QAgNNfNs',
@@ -106,8 +99,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/fJ-QAgNNfNs',
       thumbnail: 'https://i.ytimg.com/vi/fJ-QAgNNfNs/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T01:10:00+03:00')
+      direct: false
     },
     {
       id: 'builtin-G09Ws2LbUyg',
@@ -119,8 +111,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/G09Ws2LbUyg',
       thumbnail: 'https://i.ytimg.com/vi/G09Ws2LbUyg/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T01:20:00+03:00')
+      direct: false
     },
     {
       id: 'builtin-Wn-TNYJVRuA',
@@ -132,8 +123,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/Wn-TNYJVRuA',
       thumbnail: 'https://i.ytimg.com/vi/Wn-TNYJVRuA/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T01:30:00+03:00')
+      direct: false
     },
     {
       id: 'builtin-_MSWI1r8tFk',
@@ -145,8 +135,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/_MSWI1r8tFk',
       thumbnail: 'https://i.ytimg.com/vi/_MSWI1r8tFk/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T01:40:00+03:00')
+      direct: false
     },
     {
       id: 'builtin-Cg4TvUnQbsk',
@@ -158,8 +147,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/Cg4TvUnQbsk',
       thumbnail: 'https://i.ytimg.com/vi/Cg4TvUnQbsk/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T01:50:00+03:00')
+      direct: false
     },
     {
       id: 'builtin--9xJsxyQTa8',
@@ -171,8 +159,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/-9xJsxyQTa8',
       thumbnail: 'https://i.ytimg.com/vi/-9xJsxyQTa8/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T02:00:00+03:00')
+      direct: false
     },
     {
       id: 'builtin-gji6UfsHyuc',
@@ -184,8 +171,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/gji6UfsHyuc',
       thumbnail: 'https://i.ytimg.com/vi/gji6UfsHyuc/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T02:10:00+03:00')
+      direct: false
     },
     {
       id: 'builtin-o1KP2Ba8uR4',
@@ -197,8 +183,7 @@
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/o1KP2Ba8uR4',
       thumbnail: 'https://i.ytimg.com/vi/o1KP2Ba8uR4/hqdefault.jpg',
-      direct: false,
-      createdAt: Date.parse('2026-12-30T02:20:00+03:00')
+      direct: false
     }
   ];
 
@@ -277,9 +262,10 @@
     var out = (stored || []).slice();
     var ids = {};
     out.forEach(function (r) { ids[r.id] = true; });
-    BUILTIN_VIDEOS.forEach(function (b) {
+    for (var i = BUILTIN_VIDEOS.length - 1; i >= 0; i--) {
+      var b = BUILTIN_VIDEOS[i];
       if (!ids[b.id]) out.push(Object.assign({}, b));
-    });
+    }
     out.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
     return out;
   }
@@ -290,15 +276,6 @@
     if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1).replace('.', ',') + ' МБ';
     if (bytes >= 1024) return Math.round(bytes / 1024) + ' КБ';
     return bytes + ' Б';
-  }
-
-  function formatDate(ts) {
-    if (!ts) return '';
-    try {
-      return new Date(ts).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    } catch (e) {
-      return '';
-    }
   }
 
   function normalizeUrl(raw) {
@@ -789,7 +766,6 @@
       var authorP = el('p', 'vf-card-author', 'Автор: ' + (rec.author || ''));
       var metaText = [];
       if (rec.provider) metaText.push(rec.provider);
-      if (rec.createdAt) metaText.push(formatDate(rec.createdAt));
       if (rec.size) metaText.push(formatSize(rec.size));
       var meta = el('p', 'vf-card-meta', metaText.join(' · '));
       view.appendChild(h3);
