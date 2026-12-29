@@ -30,6 +30,19 @@
       thumbnail: 'https://i.ytimg.com/vi/rBpnjAd5Ec4/hqdefault.jpg',
       direct: false,
       createdAt: Date.parse('2026-12-30T00:10:00+03:00')
+    },
+    {
+      id: 'builtin-Fvt4Sd3zOTw',
+      builtin: true,
+      kind: 'short',
+      url: 'https://www.youtube.com/shorts/Fvt4Sd3zOTw',
+      title: 'ТЦ - место встреч! #майнкрафт #ТЦ #Freedom',
+      author: 'lopalopa',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/Fvt4Sd3zOTw',
+      thumbnail: 'https://i.ytimg.com/vi/Fvt4Sd3zOTw/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T00:20:00+03:00')
     }
   ];
 
