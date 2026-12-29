@@ -533,6 +533,10 @@
       '.vf-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}',
       '.vf-play-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:22px;line-height:56px;text-align:center;pointer-events:none;transition:transform .15s ease}',
       '.vf-play:hover .vf-play-icon{transform:translate(-50%,-50%) scale(1.1)}',
+      '.vf-unavail{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:1rem;text-align:center;background:#000;color:#fff;font-size:.85rem}',
+      '.vf-unavail-text{margin:0;line-height:1.35}',
+      '.vf-unavail-link{color:hsl(var(--primary));font-weight:700;text-decoration:none}',
+      '.vf-unavail-link:hover{text-decoration:underline}',
       '.vf-linkbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;min-height:200px;padding:1rem;background:#000;color:#fff;text-decoration:none;font-weight:600;text-align:center}',
       '.vf-linkbox:hover{filter:brightness(1.12)}',
       '.vf-linkbox img{width:100%;max-height:260px;object-fit:cover;border-radius:.35rem;display:block}',
@@ -744,15 +748,46 @@
         }
         play.appendChild(el('span', 'vf-play-icon', '▶'));
         play.addEventListener('click', function () {
-          var iframe = document.createElement('iframe');
-          iframe.className = 'vf-embed';
-          iframe.src = rec.embedUrl;
-          iframe.title = rec.title || 'Видео';
-          iframe.setAttribute('frameborder', '0');
-          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-          iframe.setAttribute('allowfullscreen', '');
-          wrap.innerHTML = '';
-          wrap.appendChild(iframe);
+          function loadIframe() {
+            var iframe = document.createElement('iframe');
+            iframe.className = 'vf-embed';
+            iframe.src = rec.embedUrl;
+            iframe.title = rec.title || 'Видео';
+            iframe.setAttribute('frameborder', '0');
+            iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+            iframe.setAttribute('allowfullscreen', '');
+            wrap.innerHTML = '';
+            wrap.appendChild(iframe);
+          }
+          function showUnavailable() {
+            wrap.innerHTML = '';
+            var box = el('div', 'vf-unavail');
+            box.appendChild(el('p', 'vf-unavail-text', 'Плеер YouTube не загрузился — похоже, YouTube недоступен в вашей сети.'));
+            var link = document.createElement('a');
+            link.className = 'vf-unavail-link';
+            link.href = rec.url || String(rec.embedUrl || '').replace('/embed/', '/watch?v=');
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = 'Открыть на YouTube ↗';
+            box.appendChild(link);
+            wrap.appendChild(box);
+          }
+          if ((rec.embedUrl || '').indexOf('youtube.com/embed/') === -1) { loadIframe(); return; }
+          if (play.dataset.vfLoading === '1') return;
+          play.dataset.vfLoading = '1';
+          var icon = play.querySelector('.vf-play-icon');
+          if (icon) icon.textContent = '…';
+          var done = false;
+          function finish(ok) {
+            if (done) return;
+            done = true;
+            if (ok) loadIframe(); else showUnavailable();
+          }
+          var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } finish(false); }, 4000);
+          fetch(rec.embedUrl, { mode: 'no-cors', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+            .then(function () { clearTimeout(timer); finish(true); })
+            .catch(function () { clearTimeout(timer); finish(false); });
         });
         wrap.appendChild(play);
         return wrap;
