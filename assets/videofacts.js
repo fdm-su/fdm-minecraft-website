@@ -160,6 +160,19 @@
       thumbnail: 'https://i.ytimg.com/vi/Cg4TvUnQbsk/hqdefault.jpg',
       direct: false,
       createdAt: Date.parse('2026-12-30T01:50:00+03:00')
+    },
+    {
+      id: 'builtin--9xJsxyQTa8',
+      builtin: true,
+      kind: 'video',
+      url: 'https://www.youtube.com/watch?v=-9xJsxyQTa8',
+      title: 'FREEDOM. История кланов',
+      author: 'Kiman',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/-9xJsxyQTa8',
+      thumbnail: 'https://i.ytimg.com/vi/-9xJsxyQTa8/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T02:00:00+03:00')
     }
   ];
 
