@@ -92,6 +92,217 @@
     }
   }
 
+  function normalizeUrl(raw) {
+    var u = (raw || '').trim();
+    if (!u) return null;
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    try {
+      var parsed = new URL(u);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function parseVideo(parsedUrl) {
+    var host = parsedUrl.hostname.toLowerCase().replace(/^www\./, '');
+    var path = parsedUrl.pathname;
+    var full = parsedUrl.href;
+    var hostShort = host.replace(/^m\./, '').replace(/^music\./, '');
+
+    // YouTube
+    var ytId = '';
+    var kindHint = '';
+    if (host === 'youtu.be') {
+      var seg = (path.split('/').filter(Boolean)[0] || '');
+      if (/^[A-Za-z0-9_-]{11}$/.test(seg)) ytId = seg;
+    } else if (hostShort === 'youtube.com' || hostShort === 'youtube-nocookie.com') {
+      if (path === '/watch') {
+        var v = parsedUrl.searchParams.get('v') || '';
+        if (/^[A-Za-z0-9_-]{11}$/.test(v)) ytId = v;
+      } else {
+        var ytMatch = path.match(/^\/(shorts|embed|live|v)\/([A-Za-z0-9_-]{11})/);
+        if (ytMatch) {
+          ytId = ytMatch[2];
+          if (ytMatch[1] === 'shorts') kindHint = 'short';
+        }
+      }
+    }
+    if (ytId) {
+      return {
+        provider: 'youtube',
+        id: ytId,
+        embedUrl: 'https://www.youtube.com/embed/' + ytId,
+        thumbnail: 'https://i.ytimg.com/vi/' + ytId + '/hqdefault.jpg',
+        canonical: 'https://www.youtube.com/watch?v=' + ytId,
+        kindHint: kindHint,
+        direct: false,
+        titleFromUrl: ''
+      };
+    }
+
+    // Vimeo
+    if (host === 'vimeo.com' || host === 'player.vimeo.com') {
+      var vm = path.match(/(?:video\/)?(\d{4,})/);
+      if (vm) {
+        return {
+          provider: 'vimeo',
+          id: vm[1],
+          embedUrl: 'https://player.vimeo.com/video/' + vm[1],
+          thumbnail: '',
+          canonical: 'https://vimeo.com/' + vm[1],
+          kindHint: '',
+          direct: false,
+          titleFromUrl: ''
+        };
+      }
+    }
+
+    // RuTube
+    if (host === 'rutube.ru') {
+      var rt = path.match(/^\/(?:video|shorts|play\/embed)\/([A-Za-z0-9]+)/);
+      if (rt) {
+        return {
+          provider: 'rutube',
+          id: rt[1],
+          embedUrl: 'https://rutube.ru/play/embed/' + rt[1],
+          thumbnail: '',
+          canonical: full,
+          kindHint: /^\/shorts\//.test(path) ? 'short' : '',
+          direct: false,
+          titleFromUrl: ''
+        };
+      }
+    }
+
+    // VK Video
+    if (host === 'vk.com' || host === 'vkvideo.ru' || host === 'vk.ru') {
+      var vk = full.match(/video(-?\d+)_(\d+)/);
+      if (vk) {
+        var emb = 'https://vk.com/video_ext.php?oid=' + vk[1] + '&id=' + vk[2];
+        var hash = parsedUrl.searchParams.get('hash');
+        if (hash) emb += '&hash=' + encodeURIComponent(hash);
+        return {
+          provider: 'vk',
+          id: vk[1] + '_' + vk[2],
+          embedUrl: emb,
+          thumbnail: '',
+          canonical: full,
+          kindHint: '',
+          direct: false,
+          titleFromUrl: ''
+        };
+      }
+    }
+
+    // Direct video file
+    if (/\.(mp4|m4v|webm|ogg|ogv|mov)$/i.test(path)) {
+      var fileName = '';
+      try { fileName = decodeURIComponent(path.split('/').pop() || ''); } catch (e) { fileName = path.split('/').pop() || ''; }
+      return {
+        provider: 'file',
+        id: '',
+        embedUrl: '',
+        thumbnail: '',
+        canonical: full,
+        kindHint: '',
+        direct: true,
+        titleFromUrl: fileName.replace(/\.[^.]+$/, '')
+      };
+    }
+
+    return {
+      provider: 'link',
+      id: '',
+      embedUrl: '',
+      thumbnail: '',
+      canonical: full,
+      kindHint: '',
+      direct: false,
+      titleFromUrl: ''
+    };
+  }
+
+  function fetchJson(url, ms) {
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms || 8000);
+    return fetch(url, { credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }, function (err) {
+        clearTimeout(timer);
+        throw err;
+      });
+  }
+
+  function noembedLookup(embedUrl) {
+    return fetchJson('https://noembed.com/embed?url=' + encodeURIComponent(embedUrl), 8000)
+      .then(function (d) {
+        if (!d || d.error || !d.title) throw new Error('нет данных');
+        var html = d.html || '';
+        var srcMatch = html.match(/src=["']([^"']+)["']/);
+        return {
+          title: d.title || '',
+          author: d.author_name || '',
+          thumbnail: d.thumbnail_url || '',
+          provider: d.provider_name || '',
+          embedUrl: srcMatch ? srcMatch[1] : '',
+          kindHint: ''
+        };
+      });
+  }
+
+  function getMeta(p, parsedUrl) {
+    if (p.provider === 'youtube') {
+      return noembedLookup(p.canonical).then(function (m) {
+        m.provider = 'YouTube';
+        m.embedUrl = p.embedUrl;
+        m.thumbnail = m.thumbnail || p.thumbnail;
+        m.kindHint = p.kindHint;
+        return m;
+      }, function () {
+        return { title: '', author: '', thumbnail: p.thumbnail, provider: 'YouTube', embedUrl: p.embedUrl, kindHint: p.kindHint };
+      });
+    }
+    if (p.provider === 'vimeo') {
+      return fetchJson('https://vimeo.com/api/oembed.json?url=' + encodeURIComponent(p.canonical), 8000)
+        .then(function (d) {
+          if (!d || !d.title) throw new Error('нет данных');
+          return { title: d.title || '', author: d.author_name || '', thumbnail: d.thumbnail_url || '', provider: 'Vimeo', embedUrl: p.embedUrl, kindHint: p.kindHint };
+        }, function () {
+          return { title: '', author: '', thumbnail: '', provider: 'Vimeo', embedUrl: p.embedUrl, kindHint: p.kindHint };
+        });
+    }
+    if (p.provider === 'rutube' || p.provider === 'vk') {
+      var ep = p.provider === 'rutube'
+        ? 'https://rutube.ru/api/oembed/?url=' + encodeURIComponent(p.canonical) + '&format=json'
+        : 'https://vk.com/oembed?url=' + encodeURIComponent(p.canonical) + '&format=json';
+      var prov = p.provider === 'rutube' ? 'RuTube' : 'VK Video';
+      return fetchJson(ep, 5000).then(function (d) {
+        if (!d || !d.title) throw new Error('нет данных');
+        return { title: d.title || '', author: d.author_name || '', thumbnail: d.thumbnail_url || '', provider: prov, embedUrl: p.embedUrl, kindHint: p.kindHint };
+      }, function () {
+        return { title: '', author: '', thumbnail: '', provider: prov, embedUrl: p.embedUrl, kindHint: p.kindHint };
+      });
+    }
+    if (p.provider === 'file') {
+      return Promise.resolve({ title: p.titleFromUrl || '', author: '', thumbnail: '', provider: 'Видеофайл', embedUrl: '', kindHint: p.kindHint });
+    }
+    // прочие ссылки
+    return noembedLookup(parsedUrl.href).then(function (m) {
+      m.thumbnail = m.thumbnail || '';
+      m.embedUrl = m.embedUrl || '';
+      m.provider = m.provider || 'Ссылка';
+      m.kindHint = p.kindHint;
+      return m;
+    }, function () {
+      return { title: '', author: '', thumbnail: '', provider: 'Ссылка', embedUrl: '', kindHint: p.kindHint };
+    });
+  }
+
   function injectStyle() {
     if (document.getElementById('vf-style')) return;
     var st = document.createElement('style');
@@ -116,6 +327,9 @@
       '.vf-input{background:hsl(var(--background));border:1px solid hsl(var(--border));border-radius:.5rem;padding:.65rem .8rem;color:hsl(var(--foreground));font-size:.95rem;width:100%;box-sizing:border-box;font-family:inherit}',
       '.vf-input:focus{outline:none;border-color:hsl(var(--primary))}',
       '.vf-input::placeholder{color:hsl(var(--muted-foreground));opacity:.8}',
+      '.vf-prev{grid-column:1/-1;display:flex;gap:.75rem;align-items:center;background:hsl(var(--background));border:1px solid hsl(var(--border));border-radius:.5rem;padding:.6rem}',
+      '.vf-prev img{width:120px;height:68px;object-fit:cover;border-radius:.35rem;flex:0 0 auto;background:#000}',
+      '.vf-prev-info{font-size:.85rem;color:hsl(var(--muted-foreground));line-height:1.35;min-width:0;word-break:break-word}',
       '.vf-actions{grid-column:1/-1;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}',
       '.vf-btn{background:hsl(var(--primary));color:hsl(var(--primary-foreground));border:none;border-radius:.5rem;padding:.7rem 1.4rem;font-weight:700;cursor:pointer;font-size:.95rem;font-family:inherit;transition:filter .15s ease}',
       '.vf-btn:hover{filter:brightness(1.08)}',
@@ -130,6 +344,11 @@
       '@media (min-width:768px){.vf-list{grid-template-columns:repeat(2,minmax(0,1fr))}}',
       '.vf-card{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:.75rem;overflow:hidden;display:flex;flex-direction:column}',
       '.vf-video{width:100%;max-height:380px;background:#000;display:block}',
+      '.vf-embed-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;display:block}',
+      '.vf-embed{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}',
+      '.vf-linkbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;min-height:200px;padding:1rem;background:#000;color:#fff;text-decoration:none;font-weight:600;text-align:center}',
+      '.vf-linkbox:hover{filter:brightness(1.12)}',
+      '.vf-linkbox img{width:100%;max-height:260px;object-fit:cover;border-radius:.35rem;display:block}',
       '.vf-card-body{padding:1rem;display:flex;flex-direction:column;gap:.5rem}',
       '.vf-view{display:flex;flex-direction:column;gap:.4rem}',
       '.vf-card-title{font-weight:700;font-size:1.05rem;margin:0;word-break:break-word}',
@@ -143,6 +362,7 @@
       '.vf-empty{text-align:center;color:hsl(var(--muted-foreground));padding:2rem 1rem;border:1px dashed hsl(var(--border));border-radius:.75rem}',
       '.vf-list--shorts{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));align-items:start}',
       '.vf-video--short{aspect-ratio:9/16;max-height:none;object-fit:cover}',
+      '.vf-list--shorts .vf-embed-wrap{aspect-ratio:9/16}',
       '.vf-badge{display:inline-block;align-self:flex-start;background:hsl(var(--accent));color:hsl(var(--accent-foreground));font-size:.68rem;font-weight:700;padding:.15rem .5rem;border-radius:999px;letter-spacing:.03em;text-transform:uppercase}'
     ].join('\n');
     document.head.appendChild(st);
@@ -157,6 +377,9 @@
     var objectUrls = [];
     var records = [];
     var activeKind = 'video';
+    var lastMetaResolved = null;
+    var lookupTimer = null;
+    var lookupSeq = 0;
 
     function goHome() {
       var btns = document.querySelectorAll('button');
@@ -182,7 +405,7 @@
 
     var head = el('div', 'vf-head');
     head.appendChild(el('h2', 'vf-title', '🎥 ВидеоФакты'));
-    head.appendChild(el('p', 'vf-sub', 'Видеоролики и короткие Shorts о сервере: загружайте видео, указывайте название и автора.'));
+    head.appendChild(el('p', 'vf-sub', 'Видеоролики и короткие Shorts о сервере: добавляйте видео по ссылке — название и автор подтянутся автоматически.'));
     root.appendChild(head);
 
     // подвкладки: Видео / Shorts
@@ -198,16 +421,17 @@
     var form = el('form', 'vf-form');
     form.noValidate = true;
 
-    var fileWrap = el('div', 'vf-field vf-field--full');
-    var fileLabel = el('label', 'vf-label', 'Видеофайл');
-    fileLabel.setAttribute('for', 'vf-file');
-    var fileInput = document.createElement('input');
-    fileInput.type = 'file';
-    fileInput.accept = 'video/*';
-    fileInput.id = 'vf-file';
-    fileInput.className = 'vf-input';
-    fileWrap.appendChild(fileLabel);
-    fileWrap.appendChild(fileInput);
+    var urlWrap = el('div', 'vf-field vf-field--full');
+    var urlLabel = el('label', 'vf-label', 'Ссылка на видео');
+    urlLabel.setAttribute('for', 'vf-url');
+    var urlInput = document.createElement('input');
+    urlInput.type = 'text';
+    urlInput.id = 'vf-url';
+    urlInput.className = 'vf-input';
+    urlInput.placeholder = 'Вставьте ссылку на видео (YouTube, Vimeo, RuTube, VK или .mp4)';
+    urlInput.autocomplete = 'off';
+    urlWrap.appendChild(urlLabel);
+    urlWrap.appendChild(urlInput);
 
     var titleWrap = el('div', 'vf-field');
     var titleLabel = el('label', 'vf-label', 'Название');
@@ -216,8 +440,8 @@
     titleInput.type = 'text';
     titleInput.id = 'vf-title-input';
     titleInput.className = 'vf-input';
-    titleInput.placeholder = 'Например: Эпоха начал';
-    titleInput.maxLength = 120;
+    titleInput.placeholder = 'Получится из ссылки';
+    titleInput.maxLength = 200;
     titleWrap.appendChild(titleLabel);
     titleWrap.appendChild(titleInput);
 
@@ -228,8 +452,8 @@
     authorInput.type = 'text';
     authorInput.id = 'vf-author-input';
     authorInput.className = 'vf-input';
-    authorInput.placeholder = 'Ник или имя автора';
-    authorInput.maxLength = 80;
+    authorInput.placeholder = 'Получится из ссылки';
+    authorInput.maxLength = 100;
     authorWrap.appendChild(authorLabel);
     authorWrap.appendChild(authorInput);
 
@@ -250,32 +474,66 @@
     kindWrap.appendChild(kindLabel);
     kindWrap.appendChild(kindSelect);
 
+    var prevBox = el('div', 'vf-prev');
+    prevBox.style.display = 'none';
+    var prevImg = document.createElement('img');
+    prevImg.alt = '';
+    prevImg.addEventListener('error', function () { prevImg.style.display = 'none'; });
+    var prevInfo = el('div', 'vf-prev-info');
+    prevBox.appendChild(prevImg);
+    prevBox.appendChild(prevInfo);
+
     var actions = el('div', 'vf-actions');
-    var submitBtn = el('button', 'vf-btn', 'Загрузить видео');
+    var submitBtn = el('button', 'vf-btn', 'Добавить видео');
     submitBtn.type = 'submit';
-    var note = el('span', 'vf-note', 'Видео сохраняется локально в этом браузере и видно только на этом устройстве.');
+    var note = el('span', 'vf-note', 'Видео хранится в списке этого браузера как ссылка; название и автор берутся из ссылки.');
     actions.appendChild(submitBtn);
     actions.appendChild(note);
 
     var msg = el('div', 'vf-msg');
     msg.setAttribute('role', 'status');
 
-    form.appendChild(fileWrap);
+    form.appendChild(urlWrap);
     form.appendChild(titleWrap);
     form.appendChild(authorWrap);
     form.appendChild(kindWrap);
+    form.appendChild(prevBox);
     form.appendChild(actions);
     form.appendChild(msg);
     root.appendChild(form);
 
     var listWrap = el('div', 'vf-list');
     root.appendChild(listWrap);
-    var emptyEl = el('div', 'vf-empty', 'Пока нет видео. Загрузите первое видео о сервере!');
+    var emptyEl = el('div', 'vf-empty', 'Пока нет видео. Добавьте первое видео по ссылке!');
     root.appendChild(emptyEl);
 
     function setMsg(text, type) {
       msg.textContent = text || '';
       msg.className = 'vf-msg' + (type ? ' vf-msg--' + type : '');
+    }
+
+    function clearPreview() {
+      prevBox.style.display = 'none';
+      prevImg.removeAttribute('src');
+      prevInfo.textContent = '';
+    }
+
+    function showPreview(meta) {
+      if (!meta) { clearPreview(); return; }
+      var parts = [];
+      if (meta.provider) parts.push(meta.provider);
+      if (meta.title) parts.push(meta.title);
+      if (meta.author) parts.push(meta.author);
+      if (!parts.length) { clearPreview(); return; }
+      prevBox.style.display = '';
+      if (meta.thumbnail) {
+        prevImg.style.display = '';
+        prevImg.src = meta.thumbnail;
+      } else {
+        prevImg.style.display = 'none';
+        prevImg.removeAttribute('src');
+      }
+      prevInfo.textContent = parts.join(' · ');
     }
 
     function revokeAll() {
@@ -285,18 +543,59 @@
       objectUrls = [];
     }
 
+    function buildMedia(rec, isShort) {
+      if (rec.blob) {
+        var url = URL.createObjectURL(rec.blob);
+        objectUrls.push(url);
+        var video = document.createElement('video');
+        video.className = 'vf-video' + (isShort ? ' vf-video--short' : '');
+        video.controls = true;
+        video.preload = 'metadata';
+        video.src = url;
+        return video;
+      }
+      if (rec.direct && rec.url) {
+        var v2 = document.createElement('video');
+        v2.className = 'vf-video' + (isShort ? ' vf-video--short' : '');
+        v2.controls = true;
+        v2.preload = 'metadata';
+        v2.src = rec.url;
+        return v2;
+      }
+      if (rec.embedUrl) {
+        var wrap = el('div', 'vf-embed-wrap');
+        var iframe = document.createElement('iframe');
+        iframe.className = 'vf-embed';
+        iframe.src = rec.embedUrl;
+        iframe.title = rec.title || 'Видео';
+        iframe.loading = 'lazy';
+        iframe.setAttribute('frameborder', '0');
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('allowfullscreen', '');
+        wrap.appendChild(iframe);
+        return wrap;
+      }
+      var linkBox = document.createElement('a');
+      linkBox.className = 'vf-linkbox';
+      linkBox.href = rec.url || '#';
+      linkBox.target = '_blank';
+      linkBox.rel = 'noopener noreferrer';
+      if (rec.thumbnail) {
+        var img = document.createElement('img');
+        img.src = rec.thumbnail;
+        img.alt = rec.title || '';
+        img.loading = 'lazy';
+        linkBox.appendChild(img);
+      }
+      linkBox.appendChild(el('span', '', 'Открыть видео ↗'));
+      return linkBox;
+    }
+
     function buildCard(rec) {
       var isShort = recKind(rec) === 'short';
       var card = el('article', 'vf-card' + (isShort ? ' vf-card--short' : ''));
-      var url = URL.createObjectURL(rec.blob);
-      objectUrls.push(url);
 
-      var video = document.createElement('video');
-      video.className = 'vf-video' + (isShort ? ' vf-video--short' : '');
-      video.controls = true;
-      video.preload = 'metadata';
-      video.src = url;
-      card.appendChild(video);
+      card.appendChild(buildMedia(rec, isShort));
 
       var body = el('div', 'vf-card-body');
 
@@ -305,6 +604,7 @@
       var h3 = el('h3', 'vf-card-title', rec.title || '');
       var authorP = el('p', 'vf-card-author', 'Автор: ' + (rec.author || ''));
       var metaText = [];
+      if (rec.provider) metaText.push(rec.provider);
       if (rec.createdAt) metaText.push(formatDate(rec.createdAt));
       if (rec.size) metaText.push(formatSize(rec.size));
       var meta = el('p', 'vf-card-meta', metaText.join(' · '));
@@ -328,13 +628,13 @@
       eTitle.type = 'text';
       eTitle.className = 'vf-input';
       eTitle.value = rec.title || '';
-      eTitle.maxLength = 120;
+      eTitle.maxLength = 200;
       eTitle.placeholder = 'Название';
       var eAuthor = document.createElement('input');
       eAuthor.type = 'text';
       eAuthor.className = 'vf-input';
       eAuthor.value = rec.author || '';
-      eAuthor.maxLength = 80;
+      eAuthor.maxLength = 100;
       eAuthor.placeholder = 'Автор';
       eRow.appendChild(eTitle);
       eRow.appendChild(eAuthor);
@@ -419,8 +719,8 @@
       listWrap.className = 'vf-list' + (activeKind === 'short' ? ' vf-list--shorts' : '');
       if (!visible.length) {
         emptyEl.textContent = activeKind === 'short'
-          ? 'Пока нет Shorts. Загрузите первое вертикальное видео!'
-          : 'Пока нет видео. Загрузите первое видео о сервере!';
+          ? 'Пока нет Shorts. Добавьте первое вертикальное видео по ссылке!'
+          : 'Пока нет видео. Добавьте первое видео по ссылке!';
         emptyEl.style.display = '';
         listWrap.style.display = 'none';
         return;
@@ -442,47 +742,120 @@
     shortsTab.addEventListener('click', function () { setKind('short'); });
     kindSelect.addEventListener('change', function () { setKind(kindSelect.value); });
 
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var file = fileInput.files && fileInput.files[0];
-      var title = titleInput.value.trim();
-      var author = authorInput.value.trim();
-      var kind = kindSelect.value === 'short' ? 'short' : 'video';
-      if (!file) { setMsg('Выберите видеофайл', 'error'); fileInput.focus(); return; }
-      if (file.type && file.type.indexOf('video/') !== 0) {
-        setMsg('Выбранный файл не является видео', 'error');
+    function applyMetaToForm(meta) {
+      if (!meta) return;
+      if (meta.title) titleInput.value = meta.title;
+      if (meta.author) authorInput.value = meta.author;
+      if (meta.kindHint === 'short') kindSelect.value = 'short';
+      showPreview(meta);
+    }
+
+    function lookupFromUrl() {
+      var raw = urlInput.value.trim();
+      if (!raw) {
+        clearPreview();
+        lastMetaResolved = null;
+        setMsg('', '');
         return;
       }
-      if (!title) { setMsg('Укажите название видео', 'error'); titleInput.focus(); return; }
-      if (!author) { setMsg('Укажите автора', 'error'); authorInput.focus(); return; }
+      var parsedUrl = normalizeUrl(raw);
+      if (!parsedUrl) return;
+      var p = parseVideo(parsedUrl);
+      var seq = ++lookupSeq;
+      lastMetaResolved = null;
+      setMsg('Получение данных из ссылки…', '');
+      getMeta(p, parsedUrl).then(function (meta) {
+        if (seq !== lookupSeq) return;
+        lastMetaResolved = { url: parsedUrl.href, meta: meta };
+        applyMetaToForm(meta);
+        if (meta.title || meta.author) {
+          setMsg('Название и автор получены из ссылки', 'ok');
+        } else {
+          setMsg('Не удалось получить название и автора — впишите их вручную', 'error');
+        }
+      }, function (err) {
+        if (seq !== lookupSeq) return;
+        lastMetaResolved = null;
+        setMsg('Не удалось получить данные из ссылки — впишите название и автора вручную', 'error');
+      });
+    }
 
-      setMsg('Сохранение видео…', '');
+    urlInput.addEventListener('input', function () {
+      clearTimeout(lookupTimer);
+      lookupTimer = setTimeout(lookupFromUrl, 600);
+    });
+    urlInput.addEventListener('blur', function () {
+      clearTimeout(lookupTimer);
+      if (urlInput.value.trim() && !lastMetaResolved) lookupFromUrl();
+    });
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var raw = urlInput.value.trim();
+      var parsedUrl = normalizeUrl(raw);
+      if (!parsedUrl) { setMsg('Укажите корректную ссылку на видео', 'error'); urlInput.focus(); return; }
+      var p = parseVideo(parsedUrl);
+      clearTimeout(lookupTimer);
       submitBtn.disabled = true;
-
-      var rec = {
-        id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 8),
-        kind: kind,
-        title: title,
-        author: author,
-        fileName: file.name || 'video',
-        type: file.type || 'video/mp4',
-        size: file.size,
-        createdAt: Date.now(),
-        blob: file
-      };
-
-      saveVideo(rec).then(function () {
-        records.unshift(rec);
-        records.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
-        activeKind = kind;
-        form.reset();
-        kindSelect.value = activeKind;
-        render();
-        submitBtn.disabled = false;
-        setMsg((kind === 'short' ? 'Shorts «' : 'Видео «') + title + '» добавлено', 'ok');
+      var task;
+      if (lastMetaResolved && lastMetaResolved.url === parsedUrl.href) {
+        task = Promise.resolve(lastMetaResolved.meta);
+      } else {
+        setMsg('Получение данных из ссылки…', '');
+        var seq = ++lookupSeq;
+        task = getMeta(p, parsedUrl).then(function (m) {
+          if (seq === lookupSeq) { lastMetaResolved = { url: parsedUrl.href, meta: m }; applyMetaToForm(m); }
+          return m;
+        });
+      }
+      task.then(function (meta) {
+        var title = titleInput.value.trim();
+        var author = authorInput.value.trim();
+        if (!title) {
+          submitBtn.disabled = false;
+          setMsg('Не удалось получить название из ссылки — впишите его вручную', 'error');
+          titleInput.focus();
+          return;
+        }
+        if (!author) {
+          submitBtn.disabled = false;
+          setMsg('Не удалось получить автора из ссылки — впишите его вручную', 'error');
+          authorInput.focus();
+          return;
+        }
+        var kind = kindSelect.value === 'short' ? 'short' : 'video';
+        setMsg('Сохранение…', '');
+        var rec = {
+          id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 8),
+          kind: kind,
+          url: parsedUrl.href,
+          title: title,
+          author: author,
+          provider: (meta && meta.provider) || '',
+          embedUrl: (meta && meta.embedUrl) || p.embedUrl || '',
+          thumbnail: (meta && meta.thumbnail) || p.thumbnail || '',
+          direct: !!p.direct,
+          createdAt: Date.now()
+        };
+        return saveVideo(rec).then(function () {
+          records.unshift(rec);
+          records.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+          activeKind = kind;
+          form.reset();
+          kindSelect.value = activeKind;
+          clearPreview();
+          lastMetaResolved = null;
+          lookupSeq++;
+          render();
+          submitBtn.disabled = false;
+          setMsg((kind === 'short' ? 'Shorts «' : 'Видео «') + title + '» добавлено', 'ok');
+        }, function (err) {
+          submitBtn.disabled = false;
+          setMsg('Не удалось сохранить видео: ' + (err && err.message ? err.message : 'ошибка браузера'), 'error');
+        });
       }, function (err) {
         submitBtn.disabled = false;
-        setMsg('Не удалось сохранить видео: ' + (err && err.message ? err.message : 'ошибка браузера') + '. Возможно, недостаточно места в хранилище.', 'error');
+        setMsg('Не удалось получить данные из ссылки: ' + (err && err.message ? err.message : 'ошибка'), 'error');
       });
     });
 
