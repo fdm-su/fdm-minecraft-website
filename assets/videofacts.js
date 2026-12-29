@@ -4,6 +4,22 @@
   var DB_NAME = 'fdm_videofacts';
   var STORE = 'videos';
 
+  var BUILTIN_VIDEOS = [
+    {
+      id: 'builtin-cwU6g-nCRTI',
+      builtin: true,
+      kind: 'video',
+      url: 'https://www.youtube.com/watch?v=cwU6g-nCRTI',
+      title: 'Сервер свободы: 50 фактов о Freedom',
+      author: 'lopalopa',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/cwU6g-nCRTI',
+      thumbnail: 'https://i.ytimg.com/vi/cwU6g-nCRTI/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T00:00:00+03:00')
+    }
+  ];
+
   var dbPromise = null;
 
   function openDB() {
@@ -73,6 +89,17 @@
 
   function recKind(rec) {
     return rec && rec.kind === 'short' ? 'short' : 'video';
+  }
+
+  function withBuiltins(stored) {
+    var out = (stored || []).slice();
+    var ids = {};
+    out.forEach(function (r) { ids[r.id] = true; });
+    BUILTIN_VIDEOS.forEach(function (b) {
+      if (!ids[b.id]) out.push(Object.assign({}, b));
+    });
+    out.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+    return out;
   }
 
   function formatSize(bytes) {
@@ -583,18 +610,22 @@
       if (rec.createdAt) metaText.push(formatDate(rec.createdAt));
       if (rec.size) metaText.push(formatSize(rec.size));
       var meta = el('p', 'vf-card-meta', metaText.join(' · '));
-      var actionsRow = el('div', 'vf-card-actions');
-      var editBtn = el('button', 'vf-btn vf-btn--ghost', 'Редактировать');
-      editBtn.type = 'button';
-      var delBtn = el('button', 'vf-btn vf-btn--danger', 'Удалить');
-      delBtn.type = 'button';
-      actionsRow.appendChild(editBtn);
-      actionsRow.appendChild(delBtn);
       view.appendChild(h3);
       view.appendChild(authorP);
       view.appendChild(meta);
-      view.appendChild(actionsRow);
+      var actionsRow, editBtn, delBtn;
+      if (!rec.builtin) {
+        actionsRow = el('div', 'vf-card-actions');
+        editBtn = el('button', 'vf-btn vf-btn--ghost', 'Редактировать');
+        editBtn.type = 'button';
+        delBtn = el('button', 'vf-btn vf-btn--danger', 'Удалить');
+        delBtn.type = 'button';
+        actionsRow.appendChild(editBtn);
+        actionsRow.appendChild(delBtn);
+        view.appendChild(actionsRow);
+      }
 
+      if (!rec.builtin) {
       var editForm = el('form', 'vf-edit');
       editForm.noValidate = true;
       editForm.style.display = 'none';
@@ -670,6 +701,7 @@
           setMsg('Не удалось удалить видео: ' + (err && err.message ? err.message : 'ошибка'), 'error');
         });
       });
+      }
 
       return card;
     }
@@ -835,11 +867,12 @@
     });
 
     getAllVideos().then(function (list) {
-      records = (list || []).slice().sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+      records = withBuiltins(list);
       render();
     }, function (err) {
+      records = withBuiltins([]);
+      render();
       setMsg('Хранилище видео недоступно: ' + (err && err.message ? err.message : 'ошибка'), 'error');
-      emptyEl.style.display = '';
     });
   }
 
