@@ -186,6 +186,19 @@
       thumbnail: 'https://i.ytimg.com/vi/gji6UfsHyuc/hqdefault.jpg',
       direct: false,
       createdAt: Date.parse('2026-12-30T02:10:00+03:00')
+    },
+    {
+      id: 'builtin-o1KP2Ba8uR4',
+      builtin: true,
+      kind: 'short',
+      url: 'https://www.youtube.com/shorts/o1KP2Ba8uR4',
+      title: '#minecraft #мем #memes #майнкрафт #мемы',
+      author: 'Kiman',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/o1KP2Ba8uR4',
+      thumbnail: 'https://i.ytimg.com/vi/o1KP2Ba8uR4/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T02:20:00+03:00')
     }
   ];
 
