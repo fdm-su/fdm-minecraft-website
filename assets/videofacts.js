@@ -625,6 +625,7 @@
         view.appendChild(actionsRow);
       }
 
+      body.appendChild(view);
       if (!rec.builtin) {
       var editForm = el('form', 'vf-edit');
       editForm.noValidate = true;
@@ -654,9 +655,7 @@
       editForm.appendChild(eRow);
       editForm.appendChild(eActions);
 
-      body.appendChild(view);
       body.appendChild(editForm);
-      card.appendChild(body);
 
       editBtn.addEventListener('click', function () {
         view.style.display = 'none';
@@ -703,6 +702,7 @@
       });
       }
 
+      card.appendChild(body);
       return card;
     }
 
