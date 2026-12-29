@@ -43,6 +43,19 @@
       thumbnail: 'https://i.ytimg.com/vi/Fvt4Sd3zOTw/hqdefault.jpg',
       direct: false,
       createdAt: Date.parse('2026-12-30T00:20:00+03:00')
+    },
+    {
+      id: 'builtin-xXyfIABMchA',
+      builtin: true,
+      kind: 'short',
+      url: 'https://www.youtube.com/shorts/xXyfIABMchA',
+      title: 'Ванильная эпоха и эпоха начал. #майнкрафт #Freedom #minecraft',
+      author: 'lopalopa',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/xXyfIABMchA',
+      thumbnail: 'https://i.ytimg.com/vi/xXyfIABMchA/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T00:30:00+03:00')
     }
   ];
 
