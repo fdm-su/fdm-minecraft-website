@@ -14,7 +14,7 @@
       author: 'lopalopa',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/cwU6g-nCRTI',
-      thumbnail: 'https://i.ytimg.com/vi/cwU6g-nCRTI/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/cwU6g-nCRTI.jpg',
       direct: false
     },
     {
@@ -26,7 +26,7 @@
       author: 'lopalopa',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/rBpnjAd5Ec4',
-      thumbnail: 'https://i.ytimg.com/vi/rBpnjAd5Ec4/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/rBpnjAd5Ec4.jpg',
       direct: false
     },
     {
@@ -38,7 +38,7 @@
       author: 'lopalopa',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/Fvt4Sd3zOTw',
-      thumbnail: 'https://i.ytimg.com/vi/Fvt4Sd3zOTw/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/Fvt4Sd3zOTw.jpg',
       direct: false
     },
     {
@@ -50,7 +50,7 @@
       author: 'lopalopa',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/xXyfIABMchA',
-      thumbnail: 'https://i.ytimg.com/vi/xXyfIABMchA/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/xXyfIABMchA.jpg',
       direct: false
     },
     {
@@ -62,7 +62,7 @@
       author: 'lopalopa',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/Rlqtg2vd4hg',
-      thumbnail: 'https://i.ytimg.com/vi/Rlqtg2vd4hg/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/Rlqtg2vd4hg.jpg',
       direct: false
     },
     {
@@ -74,7 +74,7 @@
       author: 'lopalopa',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/CDHs_youfuM',
-      thumbnail: 'https://i.ytimg.com/vi/CDHs_youfuM/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/CDHs_youfuM.jpg',
       direct: false
     },
     {
@@ -86,7 +86,7 @@
       author: 'lopalopa',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/ggAFDu9qlRI',
-      thumbnail: 'https://i.ytimg.com/vi/ggAFDu9qlRI/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/ggAFDu9qlRI.jpg',
       direct: false
     },
     {
@@ -98,7 +98,7 @@
       author: 'lopalopa',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/fJ-QAgNNfNs',
-      thumbnail: 'https://i.ytimg.com/vi/fJ-QAgNNfNs/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/fJ-QAgNNfNs.jpg',
       direct: false
     },
     {
@@ -110,7 +110,7 @@
       author: 'lopalopa',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/G09Ws2LbUyg',
-      thumbnail: 'https://i.ytimg.com/vi/G09Ws2LbUyg/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/G09Ws2LbUyg.jpg',
       direct: false
     },
     {
@@ -122,7 +122,7 @@
       author: 'Kiman',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/Wn-TNYJVRuA',
-      thumbnail: 'https://i.ytimg.com/vi/Wn-TNYJVRuA/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/Wn-TNYJVRuA.jpg',
       direct: false
     },
     {
@@ -134,7 +134,7 @@
       author: 'Kiman',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/_MSWI1r8tFk',
-      thumbnail: 'https://i.ytimg.com/vi/_MSWI1r8tFk/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/_MSWI1r8tFk.jpg',
       direct: false
     },
     {
@@ -146,7 +146,7 @@
       author: 'Kiman',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/Cg4TvUnQbsk',
-      thumbnail: 'https://i.ytimg.com/vi/Cg4TvUnQbsk/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/Cg4TvUnQbsk.jpg',
       direct: false
     },
     {
@@ -158,7 +158,7 @@
       author: 'Kiman',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/-9xJsxyQTa8',
-      thumbnail: 'https://i.ytimg.com/vi/-9xJsxyQTa8/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/-9xJsxyQTa8.jpg',
       direct: false
     },
     {
@@ -170,7 +170,7 @@
       author: 'Kiman',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/gji6UfsHyuc',
-      thumbnail: 'https://i.ytimg.com/vi/gji6UfsHyuc/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/gji6UfsHyuc.jpg',
       direct: false
     },
     {
@@ -182,7 +182,7 @@
       author: 'Kiman',
       provider: 'YouTube',
       embedUrl: 'https://www.youtube.com/embed/o1KP2Ba8uR4',
-      thumbnail: 'https://i.ytimg.com/vi/o1KP2Ba8uR4/hqdefault.jpg',
+      thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/o1KP2Ba8uR4.jpg',
       direct: false
     }
   ];
@@ -529,6 +529,10 @@
       '.vf-video{width:100%;max-height:380px;background:#000;display:block}',
       '.vf-embed-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;display:block}',
       '.vf-embed{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}',
+      '.vf-play{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;background:#000;cursor:pointer;display:block;overflow:hidden}',
+      '.vf-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}',
+      '.vf-play-icon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:22px;line-height:56px;text-align:center;pointer-events:none;transition:transform .15s ease}',
+      '.vf-play:hover .vf-play-icon{transform:translate(-50%,-50%) scale(1.1)}',
       '.vf-linkbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;min-height:200px;padding:1rem;background:#000;color:#fff;text-decoration:none;font-weight:600;text-align:center}',
       '.vf-linkbox:hover{filter:brightness(1.12)}',
       '.vf-linkbox img{width:100%;max-height:260px;object-fit:cover;border-radius:.35rem;display:block}',
@@ -725,15 +729,32 @@
       }
       if (rec.embedUrl) {
         var wrap = el('div', 'vf-embed-wrap');
-        var iframe = document.createElement('iframe');
-        iframe.className = 'vf-embed';
-        iframe.src = rec.embedUrl;
-        iframe.title = rec.title || 'Видео';
-        iframe.loading = 'lazy';
-        iframe.setAttribute('frameborder', '0');
-        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-        iframe.setAttribute('allowfullscreen', '');
-        wrap.appendChild(iframe);
+        var play = document.createElement('button');
+        play.type = 'button';
+        play.className = 'vf-play';
+        play.setAttribute('aria-label', 'Включить видео: ' + (rec.title || ''));
+        if (rec.thumbnail) {
+          var poster = document.createElement('img');
+          poster.className = 'vf-poster';
+          poster.src = rec.thumbnail;
+          poster.alt = rec.title || '';
+          poster.loading = 'lazy';
+          poster.addEventListener('error', function () { poster.style.display = 'none'; });
+          play.appendChild(poster);
+        }
+        play.appendChild(el('span', 'vf-play-icon', '▶'));
+        play.addEventListener('click', function () {
+          var iframe = document.createElement('iframe');
+          iframe.className = 'vf-embed';
+          iframe.src = rec.embedUrl;
+          iframe.title = rec.title || 'Видео';
+          iframe.setAttribute('frameborder', '0');
+          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+          iframe.setAttribute('allowfullscreen', '');
+          wrap.innerHTML = '';
+          wrap.appendChild(iframe);
+        });
+        wrap.appendChild(play);
         return wrap;
       }
       var linkBox = document.createElement('a');
