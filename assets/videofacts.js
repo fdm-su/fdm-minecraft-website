@@ -56,6 +56,19 @@
       thumbnail: 'https://i.ytimg.com/vi/xXyfIABMchA/hqdefault.jpg',
       direct: false,
       createdAt: Date.parse('2026-12-30T00:30:00+03:00')
+    },
+    {
+      id: 'builtin-Rlqtg2vd4hg',
+      builtin: true,
+      kind: 'short',
+      url: 'https://www.youtube.com/shorts/Rlqtg2vd4hg',
+      title: 'Деревня новичков. #minecraft #майнкрафт #freedom',
+      author: 'lopalopa',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/Rlqtg2vd4hg',
+      thumbnail: 'https://i.ytimg.com/vi/Rlqtg2vd4hg/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T00:40:00+03:00')
     }
   ];
 
