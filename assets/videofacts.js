@@ -147,6 +147,19 @@
       thumbnail: 'https://i.ytimg.com/vi/_MSWI1r8tFk/hqdefault.jpg',
       direct: false,
       createdAt: Date.parse('2026-12-30T01:40:00+03:00')
+    },
+    {
+      id: 'builtin-Cg4TvUnQbsk',
+      builtin: true,
+      kind: 'video',
+      url: 'https://www.youtube.com/watch?v=Cg4TvUnQbsk',
+      title: 'ПОЗДРАВЛЕНИЕ С 2026!!!',
+      author: 'Kiman',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/Cg4TvUnQbsk',
+      thumbnail: 'https://i.ytimg.com/vi/Cg4TvUnQbsk/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T01:50:00+03:00')
     }
   ];
 
