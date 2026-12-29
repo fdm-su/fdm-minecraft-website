@@ -108,6 +108,19 @@
       thumbnail: 'https://i.ytimg.com/vi/fJ-QAgNNfNs/hqdefault.jpg',
       direct: false,
       createdAt: Date.parse('2026-12-30T01:10:00+03:00')
+    },
+    {
+      id: 'builtin-G09Ws2LbUyg',
+      builtin: true,
+      kind: 'short',
+      url: 'https://www.youtube.com/shorts/G09Ws2LbUyg',
+      title: 'Граница мира. #freedom #майнкрафт #minecraft',
+      author: 'lopalopa',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/G09Ws2LbUyg',
+      thumbnail: 'https://i.ytimg.com/vi/G09Ws2LbUyg/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T01:20:00+03:00')
     }
   ];
 
