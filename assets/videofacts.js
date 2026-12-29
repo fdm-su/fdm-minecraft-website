@@ -101,6 +101,9 @@
       '.vf-head{text-align:center;margin-bottom:.25rem}',
       '.vf-title{font-size:1.5rem;line-height:2rem;font-weight:700;margin:0 0 .6rem;background:linear-gradient(90deg,hsl(var(--primary)),hsl(var(--accent)));-webkit-background-clip:text;background-clip:text;color:transparent}',
       '.vf-sub{color:hsl(var(--muted-foreground));font-size:.9rem;margin:0}',
+      '.vf-home-row{display:flex;justify-content:flex-start}',
+      '.vf-home-btn{display:inline-flex;align-items:center;gap:.4rem;background:hsl(var(--muted));color:hsl(var(--foreground));border:1px solid hsl(var(--border));border-radius:.5rem;padding:.5rem 1rem;font-weight:600;font-size:.85rem;cursor:pointer;text-decoration:none;font-family:inherit;transition:filter .15s ease,border-color .15s ease}',
+      '.vf-home-btn:hover{filter:brightness(1.12);border-color:hsl(var(--primary))}',
       '.vf-tabs{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}',
       '.vf-subtab{background:hsl(var(--muted));color:hsl(var(--foreground));border:1px solid hsl(var(--border));border-radius:999px;padding:.55rem 1.2rem;font-weight:700;font-size:.9rem;cursor:pointer;font-family:inherit;transition:filter .15s ease,background .15s ease}',
       '.vf-subtab:hover{filter:brightness(1.12)}',
@@ -154,6 +157,28 @@
     var objectUrls = [];
     var records = [];
     var activeKind = 'video';
+
+    function goHome() {
+      var btns = document.querySelectorAll('button');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        if (root.contains(b)) continue;
+        var t = (b.textContent || '').replace(/\s+/g, ' ').trim();
+        if (t === 'На главную' || t === 'Главная') { b.click(); return true; }
+      }
+      return false;
+    }
+
+    var homeRow = el('div', 'vf-home-row');
+    var homeLink = document.createElement('a');
+    homeLink.className = 'vf-home-btn';
+    homeLink.href = location.pathname.replace(/\/about\/?$/, '/');
+    homeLink.textContent = '← В главное меню';
+    homeLink.addEventListener('click', function (ev) {
+      if (goHome()) ev.preventDefault();
+    });
+    homeRow.appendChild(homeLink);
+    root.appendChild(homeRow);
 
     var head = el('div', 'vf-head');
     head.appendChild(el('h2', 'vf-title', '🎥 ВидеоФакты'));
