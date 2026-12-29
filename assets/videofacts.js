@@ -95,6 +95,19 @@
       thumbnail: 'https://i.ytimg.com/vi/ggAFDu9qlRI/hqdefault.jpg',
       direct: false,
       createdAt: Date.parse('2026-12-30T01:00:00+03:00')
+    },
+    {
+      id: 'builtin-fJ-QAgNNfNs',
+      builtin: true,
+      kind: 'short',
+      url: 'https://www.youtube.com/shorts/fJ-QAgNNfNs',
+      title: 'БАН. #freedom #minecraft #майнкрафт',
+      author: 'lopalopa',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/fJ-QAgNNfNs',
+      thumbnail: 'https://i.ytimg.com/vi/fJ-QAgNNfNs/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T01:10:00+03:00')
     }
   ];
 
