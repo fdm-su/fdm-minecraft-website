@@ -71,6 +71,10 @@
     return n;
   }
 
+  function recKind(rec) {
+    return rec && rec.kind === 'short' ? 'short' : 'video';
+  }
+
   function formatSize(bytes) {
     if (bytes === undefined || bytes === null) return '';
     if (bytes >= 1024 * 1024 * 1024) return (bytes / (1024 * 1024 * 1024)).toFixed(2).replace('.', ',') + ' ГБ';
@@ -97,6 +101,10 @@
       '.vf-head{text-align:center;margin-bottom:.25rem}',
       '.vf-title{font-size:1.5rem;line-height:2rem;font-weight:700;margin:0 0 .6rem;background:linear-gradient(90deg,hsl(var(--primary)),hsl(var(--accent)));-webkit-background-clip:text;background-clip:text;color:transparent}',
       '.vf-sub{color:hsl(var(--muted-foreground));font-size:.9rem;margin:0}',
+      '.vf-tabs{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}',
+      '.vf-subtab{background:hsl(var(--muted));color:hsl(var(--foreground));border:1px solid hsl(var(--border));border-radius:999px;padding:.55rem 1.2rem;font-weight:700;font-size:.9rem;cursor:pointer;font-family:inherit;transition:filter .15s ease,background .15s ease}',
+      '.vf-subtab:hover{filter:brightness(1.12)}',
+      '.vf-subtab--active{background:linear-gradient(90deg,hsl(var(--primary)),hsl(var(--accent)));color:#fff;border-color:transparent}',
       '.vf-form{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:.75rem;padding:1.25rem;display:grid;grid-template-columns:1fr;gap:1rem}',
       '@media (min-width:640px){.vf-form{grid-template-columns:1fr 1fr}}',
       '.vf-field{display:flex;flex-direction:column;gap:.35rem;min-width:0}',
@@ -129,7 +137,10 @@
       '.vf-edit{display:flex;flex-direction:column;gap:.5rem}',
       '.vf-edit-row{display:flex;gap:.5rem;flex-wrap:wrap}',
       '.vf-edit-row .vf-input{flex:1 1 140px;min-width:0}',
-      '.vf-empty{text-align:center;color:hsl(var(--muted-foreground));padding:2rem 1rem;border:1px dashed hsl(var(--border));border-radius:.75rem}'
+      '.vf-empty{text-align:center;color:hsl(var(--muted-foreground));padding:2rem 1rem;border:1px dashed hsl(var(--border));border-radius:.75rem}',
+      '.vf-list--shorts{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));align-items:start}',
+      '.vf-video--short{aspect-ratio:9/16;max-height:none;object-fit:cover}',
+      '.vf-badge{display:inline-block;align-self:flex-start;background:hsl(var(--accent));color:hsl(var(--accent-foreground));font-size:.68rem;font-weight:700;padding:.15rem .5rem;border-radius:999px;letter-spacing:.03em;text-transform:uppercase}'
     ].join('\n');
     document.head.appendChild(st);
   }
@@ -142,11 +153,22 @@
 
     var objectUrls = [];
     var records = [];
+    var activeKind = 'video';
 
     var head = el('div', 'vf-head');
     head.appendChild(el('h2', 'vf-title', '🎥 ВидеоФакты'));
-    head.appendChild(el('p', 'vf-sub', 'Видеоролики о сервере: загружайте видео, указывайте название и автора.'));
+    head.appendChild(el('p', 'vf-sub', 'Видеоролики и короткие Shorts о сервере: загружайте видео, указывайте название и автора.'));
     root.appendChild(head);
+
+    // подвкладки: Видео / Shorts
+    var tabsWrap = el('div', 'vf-tabs');
+    var videoTab = el('button', 'vf-subtab vf-subtab--active', 'Видео (0)');
+    videoTab.type = 'button';
+    var shortsTab = el('button', 'vf-subtab', 'Shorts (0)');
+    shortsTab.type = 'button';
+    tabsWrap.appendChild(videoTab);
+    tabsWrap.appendChild(shortsTab);
+    root.appendChild(tabsWrap);
 
     var form = el('form', 'vf-form');
     form.noValidate = true;
@@ -186,6 +208,23 @@
     authorWrap.appendChild(authorLabel);
     authorWrap.appendChild(authorInput);
 
+    var kindWrap = el('div', 'vf-field');
+    var kindLabel = el('label', 'vf-label', 'Тип видео');
+    kindLabel.setAttribute('for', 'vf-kind');
+    var kindSelect = document.createElement('select');
+    kindSelect.id = 'vf-kind';
+    kindSelect.className = 'vf-input';
+    var optVideo = document.createElement('option');
+    optVideo.value = 'video';
+    optVideo.textContent = 'Обычное видео';
+    var optShort = document.createElement('option');
+    optShort.value = 'short';
+    optShort.textContent = 'Shorts (вертикальное)';
+    kindSelect.appendChild(optVideo);
+    kindSelect.appendChild(optShort);
+    kindWrap.appendChild(kindLabel);
+    kindWrap.appendChild(kindSelect);
+
     var actions = el('div', 'vf-actions');
     var submitBtn = el('button', 'vf-btn', 'Загрузить видео');
     submitBtn.type = 'submit';
@@ -199,6 +238,7 @@
     form.appendChild(fileWrap);
     form.appendChild(titleWrap);
     form.appendChild(authorWrap);
+    form.appendChild(kindWrap);
     form.appendChild(actions);
     form.appendChild(msg);
     root.appendChild(form);
@@ -221,12 +261,13 @@
     }
 
     function buildCard(rec) {
-      var card = el('article', 'vf-card');
+      var isShort = recKind(rec) === 'short';
+      var card = el('article', 'vf-card' + (isShort ? ' vf-card--short' : ''));
       var url = URL.createObjectURL(rec.blob);
       objectUrls.push(url);
 
       var video = document.createElement('video');
-      video.className = 'vf-video';
+      video.className = 'vf-video' + (isShort ? ' vf-video--short' : '');
       video.controls = true;
       video.preload = 'metadata';
       video.src = url;
@@ -235,6 +276,7 @@
       var body = el('div', 'vf-card-body');
 
       var view = el('div', 'vf-view');
+      if (isShort) view.appendChild(el('span', 'vf-badge', 'Shorts'));
       var h3 = el('h3', 'vf-card-title', rec.title || '');
       var authorP = el('p', 'vf-card-author', 'Автор: ' + (rec.author || ''));
       var metaText = [];
@@ -332,27 +374,55 @@
       return card;
     }
 
+    function updateTabs() {
+      var vCount = 0, sCount = 0;
+      records.forEach(function (r) { if (recKind(r) === 'short') sCount++; else vCount++; });
+      videoTab.textContent = 'Видео (' + vCount + ')';
+      shortsTab.textContent = 'Shorts (' + sCount + ')';
+      videoTab.className = 'vf-subtab' + (activeKind === 'video' ? ' vf-subtab--active' : '');
+      shortsTab.className = 'vf-subtab' + (activeKind === 'short' ? ' vf-subtab--active' : '');
+      videoTab.setAttribute('aria-pressed', activeKind === 'video' ? 'true' : 'false');
+      shortsTab.setAttribute('aria-pressed', activeKind === 'short' ? 'true' : 'false');
+    }
+
     function render() {
       revokeAll();
       listWrap.innerHTML = '';
+      updateTabs();
       if (!root.isConnected) return;
-      if (!records.length) {
+      var visible = records.filter(function (r) { return recKind(r) === activeKind; });
+      listWrap.className = 'vf-list' + (activeKind === 'short' ? ' vf-list--shorts' : '');
+      if (!visible.length) {
+        emptyEl.textContent = activeKind === 'short'
+          ? 'Пока нет Shorts. Загрузите первое вертикальное видео!'
+          : 'Пока нет видео. Загрузите первое видео о сервере!';
         emptyEl.style.display = '';
         listWrap.style.display = 'none';
         return;
       }
       emptyEl.style.display = 'none';
       listWrap.style.display = '';
-      records.forEach(function (rec) {
+      visible.forEach(function (rec) {
         listWrap.appendChild(buildCard(rec));
       });
     }
+
+    function setKind(kind) {
+      activeKind = kind === 'short' ? 'short' : 'video';
+      kindSelect.value = activeKind;
+      render();
+    }
+
+    videoTab.addEventListener('click', function () { setKind('video'); });
+    shortsTab.addEventListener('click', function () { setKind('short'); });
+    kindSelect.addEventListener('change', function () { setKind(kindSelect.value); });
 
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var file = fileInput.files && fileInput.files[0];
       var title = titleInput.value.trim();
       var author = authorInput.value.trim();
+      var kind = kindSelect.value === 'short' ? 'short' : 'video';
       if (!file) { setMsg('Выберите видеофайл', 'error'); fileInput.focus(); return; }
       if (file.type && file.type.indexOf('video/') !== 0) {
         setMsg('Выбранный файл не является видео', 'error');
@@ -366,6 +436,7 @@
 
       var rec = {
         id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 8),
+        kind: kind,
         title: title,
         author: author,
         fileName: file.name || 'video',
@@ -378,10 +449,12 @@
       saveVideo(rec).then(function () {
         records.unshift(rec);
         records.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+        activeKind = kind;
         form.reset();
+        kindSelect.value = activeKind;
         render();
         submitBtn.disabled = false;
-        setMsg('Видео «' + title + '» добавлено', 'ok');
+        setMsg((kind === 'short' ? 'Shorts «' : 'Видео «') + title + '» добавлено', 'ok');
       }, function (err) {
         submitBtn.disabled = false;
         setMsg('Не удалось сохранить видео: ' + (err && err.message ? err.message : 'ошибка браузера') + '. Возможно, недостаточно места в хранилище.', 'error');
