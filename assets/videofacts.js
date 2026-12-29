@@ -173,6 +173,19 @@
       thumbnail: 'https://i.ytimg.com/vi/-9xJsxyQTa8/hqdefault.jpg',
       direct: false,
       createdAt: Date.parse('2026-12-30T02:00:00+03:00')
+    },
+    {
+      id: 'builtin-gji6UfsHyuc',
+      builtin: true,
+      kind: 'short',
+      url: 'https://www.youtube.com/shorts/gji6UfsHyuc',
+      title: 'ТОП 3 КЛАНОВ СЕРВЕРА FREEEDOM #shorts #майнкрафт #minecraft #подпишись',
+      author: 'Kiman',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/gji6UfsHyuc',
+      thumbnail: 'https://i.ytimg.com/vi/gji6UfsHyuc/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T02:10:00+03:00')
     }
   ];
 
