@@ -69,6 +69,19 @@
       thumbnail: 'https://i.ytimg.com/vi/Rlqtg2vd4hg/hqdefault.jpg',
       direct: false,
       createdAt: Date.parse('2026-12-30T00:40:00+03:00')
+    },
+    {
+      id: 'builtin-CDHs_youfuM',
+      builtin: true,
+      kind: 'short',
+      url: 'https://www.youtube.com/shorts/CDHs_youfuM',
+      title: 'Восход - самая популярная база! #майнкрафт #minecraft #freedom',
+      author: 'lopalopa',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/CDHs_youfuM',
+      thumbnail: 'https://i.ytimg.com/vi/CDHs_youfuM/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T00:50:00+03:00')
     }
   ];
 
