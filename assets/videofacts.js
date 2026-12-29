@@ -17,6 +17,19 @@
       thumbnail: 'https://i.ytimg.com/vi/cwU6g-nCRTI/hqdefault.jpg',
       direct: false,
       createdAt: Date.parse('2026-12-30T00:00:00+03:00')
+    },
+    {
+      id: 'builtin-rBpnjAd5Ec4',
+      builtin: true,
+      kind: 'short',
+      url: 'https://www.youtube.com/shorts/rBpnjAd5Ec4',
+      title: 'Freedom',
+      author: 'lopalopa',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/rBpnjAd5Ec4',
+      thumbnail: 'https://i.ytimg.com/vi/rBpnjAd5Ec4/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T00:10:00+03:00')
     }
   ];
 
