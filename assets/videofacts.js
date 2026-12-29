@@ -82,6 +82,19 @@
       thumbnail: 'https://i.ytimg.com/vi/CDHs_youfuM/hqdefault.jpg',
       direct: false,
       createdAt: Date.parse('2026-12-30T00:50:00+03:00')
+    },
+    {
+      id: 'builtin-ggAFDu9qlRI',
+      builtin: true,
+      kind: 'short',
+      url: 'https://www.youtube.com/shorts/ggAFDu9qlRI',
+      title: 'Нелегальные предметы! #freedom #майнкрафт #minecraft',
+      author: 'lopalopa',
+      provider: 'YouTube',
+      embedUrl: 'https://www.youtube.com/embed/ggAFDu9qlRI',
+      thumbnail: 'https://i.ytimg.com/vi/ggAFDu9qlRI/hqdefault.jpg',
+      direct: false,
+      createdAt: Date.parse('2026-12-30T01:00:00+03:00')
     }
   ];
 
