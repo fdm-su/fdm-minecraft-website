@@ -21,13 +21,13 @@
       id: 'builtin-rBpnjAd5Ec4',
       builtin: true,
       kind: 'short',
-      url: 'https://www.youtube.com/shorts/rBpnjAd5Ec4',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/rBpnjAd5Ec4.mp4',
       title: 'Freedom',
       author: 'lopalopa',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/rBpnjAd5Ec4',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/rBpnjAd5Ec4.jpg',
-      direct: false
+      direct: true
     },
     {
       id: 'builtin-Fvt4Sd3zOTw',
