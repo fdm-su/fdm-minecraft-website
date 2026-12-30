@@ -45,13 +45,13 @@
       id: 'builtin-xXyfIABMchA',
       builtin: true,
       kind: 'short',
-      url: 'https://www.youtube.com/shorts/xXyfIABMchA',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/xXyfIABMchA.mp4',
       title: 'Ванильная эпоха и эпоха начал.',
       author: 'lopalopa',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/xXyfIABMchA',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/xXyfIABMchA.jpg',
-      direct: false
+      direct: true
     },
     {
       id: 'builtin-Rlqtg2vd4hg',
