@@ -141,13 +141,13 @@
       id: 'builtin-Cg4TvUnQbsk',
       builtin: true,
       kind: 'video',
-      url: 'https://www.youtube.com/watch?v=Cg4TvUnQbsk',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/Cg4TvUnQbsk.mp4',
       title: 'ПОЗДРАВЛЕНИЕ С 2026!!!',
       author: 'Kiman',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/Cg4TvUnQbsk',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/Cg4TvUnQbsk.jpg',
-      direct: false
+      direct: true
     },
     {
       id: 'builtin--9xJsxyQTa8',
