@@ -93,13 +93,13 @@
       id: 'builtin-fJ-QAgNNfNs',
       builtin: true,
       kind: 'short',
-      url: 'https://www.youtube.com/shorts/fJ-QAgNNfNs',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/fJ-QAgNNfNs.mp4',
       title: 'БАН.',
       author: 'lopalopa',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/fJ-QAgNNfNs',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/fJ-QAgNNfNs.jpg',
-      direct: false
+      direct: true
     },
     {
       id: 'builtin-G09Ws2LbUyg',
