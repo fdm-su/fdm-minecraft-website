@@ -69,13 +69,13 @@
       id: 'builtin-CDHs_youfuM',
       builtin: true,
       kind: 'short',
-      url: 'https://www.youtube.com/shorts/CDHs_youfuM',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/CDHs_youfuM.mp4',
       title: 'Восход - самая популярная база!',
       author: 'lopalopa',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/CDHs_youfuM',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/CDHs_youfuM.jpg',
-      direct: false
+      direct: true
     },
     {
       id: 'builtin-ggAFDu9qlRI',
