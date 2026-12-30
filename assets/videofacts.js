@@ -177,13 +177,13 @@
       id: 'builtin-o1KP2Ba8uR4',
       builtin: true,
       kind: 'short',
-      url: 'https://www.youtube.com/shorts/o1KP2Ba8uR4',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/o1KP2Ba8uR4.mp4',
       title: 'Мемы',
       author: 'Kiman',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/o1KP2Ba8uR4',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/o1KP2Ba8uR4.jpg',
-      direct: false
+      direct: true
     }
   ];
 
