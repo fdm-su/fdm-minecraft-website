@@ -57,13 +57,13 @@
       id: 'builtin-Rlqtg2vd4hg',
       builtin: true,
       kind: 'short',
-      url: 'https://www.youtube.com/shorts/Rlqtg2vd4hg',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/Rlqtg2vd4hg.mp4',
       title: 'Деревня новичков.',
       author: 'lopalopa',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/Rlqtg2vd4hg',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/Rlqtg2vd4hg.jpg',
-      direct: false
+      direct: true
     },
     {
       id: 'builtin-CDHs_youfuM',
