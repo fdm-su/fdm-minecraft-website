@@ -165,13 +165,13 @@
       id: 'builtin-gji6UfsHyuc',
       builtin: true,
       kind: 'short',
-      url: 'https://www.youtube.com/shorts/gji6UfsHyuc',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/gji6UfsHyuc.mp4',
       title: 'ТОП 3 КЛАНОВ СЕРВЕРА FREEEDOM',
       author: 'Kiman',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/gji6UfsHyuc',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/gji6UfsHyuc.jpg',
-      direct: false
+      direct: true
     },
     {
       id: 'builtin-o1KP2Ba8uR4',
