@@ -105,13 +105,13 @@
       id: 'builtin-G09Ws2LbUyg',
       builtin: true,
       kind: 'short',
-      url: 'https://www.youtube.com/shorts/G09Ws2LbUyg',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/G09Ws2LbUyg.mp4',
       title: 'Граница мира.',
       author: 'lopalopa',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/G09Ws2LbUyg',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/G09Ws2LbUyg.jpg',
-      direct: false
+      direct: true
     },
     {
       id: 'builtin-Wn-TNYJVRuA',
