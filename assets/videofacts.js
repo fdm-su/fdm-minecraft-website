@@ -153,13 +153,13 @@
       id: 'builtin--9xJsxyQTa8',
       builtin: true,
       kind: 'video',
-      url: 'https://www.youtube.com/watch?v=-9xJsxyQTa8',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/-9xJsxyQTa8.mp4',
       title: 'FREEDOM. История кланов',
       author: 'Kiman',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/-9xJsxyQTa8',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/-9xJsxyQTa8.jpg',
-      direct: false
+      direct: true
     },
     {
       id: 'builtin-gji6UfsHyuc',
