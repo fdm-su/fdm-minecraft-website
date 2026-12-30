@@ -81,13 +81,13 @@
       id: 'builtin-ggAFDu9qlRI',
       builtin: true,
       kind: 'short',
-      url: 'https://www.youtube.com/shorts/ggAFDu9qlRI',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/ggAFDu9qlRI.mp4',
       title: 'Нелегальные предметы!',
       author: 'lopalopa',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/ggAFDu9qlRI',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/ggAFDu9qlRI.jpg',
-      direct: false
+      direct: true
     },
     {
       id: 'builtin-fJ-QAgNNfNs',
