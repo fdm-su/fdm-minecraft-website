@@ -33,13 +33,13 @@
       id: 'builtin-Fvt4Sd3zOTw',
       builtin: true,
       kind: 'short',
-      url: 'https://www.youtube.com/shorts/Fvt4Sd3zOTw',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/Fvt4Sd3zOTw.mp4',
       title: 'ТЦ - место встреч!',
       author: 'lopalopa',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/Fvt4Sd3zOTw',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/Fvt4Sd3zOTw.jpg',
-      direct: false
+      direct: true
     },
     {
       id: 'builtin-xXyfIABMchA',
