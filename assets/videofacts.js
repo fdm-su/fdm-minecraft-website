@@ -129,13 +129,13 @@
       id: 'builtin-_MSWI1r8tFk',
       builtin: true,
       kind: 'video',
-      url: 'https://www.youtube.com/watch?v=_MSWI1r8tFk',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/_MSWI1r8tFk.mp4',
       title: 'Что такое ТЦ, и его особенности',
       author: 'Kiman',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/_MSWI1r8tFk',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/_MSWI1r8tFk.jpg',
-      direct: false
+      direct: true
     },
     {
       id: 'builtin-Cg4TvUnQbsk',
