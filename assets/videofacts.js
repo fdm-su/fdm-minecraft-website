@@ -117,13 +117,13 @@
       id: 'builtin-Wn-TNYJVRuA',
       builtin: true,
       kind: 'video',
-      url: 'https://www.youtube.com/watch?v=Wn-TNYJVRuA',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/Wn-TNYJVRuA.mp4',
       title: 'Первое видео, Знакомство',
       author: 'Kiman',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/Wn-TNYJVRuA',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/Wn-TNYJVRuA.jpg',
-      direct: false
+      direct: true
     },
     {
       id: 'builtin-_MSWI1r8tFk',
