@@ -9,13 +9,13 @@
       id: 'builtin-cwU6g-nCRTI',
       builtin: true,
       kind: 'video',
-      url: 'https://www.youtube.com/watch?v=cwU6g-nCRTI',
+      url: '/fdm-minecraft-website/assets/videofacts/videos/cwU6g-nCRTI.mp4',
       title: 'Сервер свободы: 50 фактов о Freedom',
       author: 'lopalopa',
-      provider: 'YouTube',
-      embedUrl: 'https://www.youtube.com/embed/cwU6g-nCRTI',
+      provider: 'Видео на сайте',
+      embedUrl: '',
       thumbnail: '/fdm-minecraft-website/assets/videofacts/thumbs/cwU6g-nCRTI.jpg',
-      direct: false
+      direct: true
     },
     {
       id: 'builtin-rBpnjAd5Ec4',
@@ -729,6 +729,8 @@
         v2.controls = true;
         v2.preload = 'metadata';
         v2.src = rec.url;
+        if (rec.thumbnail) v2.poster = rec.thumbnail;
+        v2.setAttribute('playsinline', '');
         return v2;
       }
       if (rec.embedUrl) {
